@@ -19,12 +19,31 @@ eventos_web = [
 
 def limpiar_eventos_web(eventos_web):
     eventos_limpios = []
+    eventos_vistos = set()
 
     for evento in eventos_web:
         evento["etapa"] = evento["etapa"].strip().lower()
-        eventos_limpios.append(evento)
+        clave = (evento["user id"], evento["etapa"])
+        if clave not in eventos_vistos:
+            eventos_vistos.add(clave)
+            eventos_limpios.append(evento)
+
     return eventos_limpios
 
-eventos_limpios = limpiar_eventos_web(eventos_web)
-print(eventos_limpios)
+def contar_etapas(eventos_limpios):
 
+    conteo_etapas = {
+        "visita": 0,
+        "registro": 0,
+        "carrito": 0,
+        "compra": 0
+    }
+
+    for evento in eventos_limpios:
+        if evento["etapa"] in conteo_etapas:
+            conteo_etapas[evento["etapa"]] += 1
+    return conteo_etapas
+
+eventos_limpios = limpiar_eventos_web(eventos_web)
+conteo_etapas = contar_etapas(eventos_limpios)
+print(conteo_etapas)
