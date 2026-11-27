@@ -16,3 +16,15 @@ eventos_web = [
 {"user id": "U05", "etapa": "compra", "dispositivo": "mobile"},
 {"user id": "U06", "etapa": "visita", "dispositivo": "tablet"}
 ]
+
+def limpiar_eventos_web(eventos_web):
+    eventos_limpios = []
+
+    for evento in eventos_web:
+        evento["etapa"] = evento["etapa"].strip().lower()
+        eventos_limpios.append(evento)
+    return eventos_limpios
+
+eventos_limpios = limpiar_eventos_web(eventos_web)
+print(eventos_limpios)
+
